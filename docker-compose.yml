@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      POSTGRES_DB: ${SPRING_DATASOURCE_DB}
+    ports:
+    # Izquierda: mi PC (5433) -> Derecha: Contenedor (5432)
+      - "5433:5432"
+    volumes:
+      - ./postgres:/var/lib/postgresql/18/docker
